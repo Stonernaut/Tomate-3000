@@ -106,7 +106,7 @@ else if(kind==='iron')marks='<path d="M70 47Q91 31 108 47L102 78Q82 80 70 47Z M1
 return '<svg viewBox="0 0 240 132" role="img" aria-label="Ilustración esquemática de síntomas en una hoja"><ellipse cx="120" cy="116" rx="78" ry="7" fill="#cbdcc4" opacity=".55"/><g transform="translate(4 7)">'+base+marks+'</g></svg>';
 }
 
-function guideCard(d,pest=false){return '<article class="guide-card"><div class="symptom-art">'+symptomSvg(d.art||'fungus')+'</div><span class="guide-tag">'+d.tag+'</span><h3>'+d.title+'</h3><p>'+(pest?'<b>Señales:</b> '+d.signs:d.body)+'</p><ul>'+ (pest?d.action:d.steps).map(x=>'<li>'+x+'</li>').join('')+'</ul></article>'}
+function guideCard(d,pest=false){return '<article class="guide-card">'+(d.art?'<div class="symptom-art">'+symptomSvg(d.art)+'</div>':'<div class="guide-icon">'+d.icon+'</div>')+'<span class="guide-tag">'+d.tag+'</span><h3>'+d.title+'</h3><p>'+(pest?'<b>Señales:</b> '+d.signs:d.body)+'</p><ul>'+ (pest?d.action:d.steps).map(x=>'<li>'+x+'</li>').join('')+'</ul></article>'}
 function renderTips(){const q=($('tipSearch')?.value||'').toLowerCase(),cat=$('tipCategory')?.value||'all';$('tipsGrid').innerHTML=tipsData.filter(d=>(cat==='all'||d.cat===cat)&&(d.title+' '+d.body+' '+d.tag).toLowerCase().includes(q)).map(d=>guideCard(d)).join('')||'<div class="empty">No encontramos tips con esa búsqueda.</div>'}
 function renderPests(){const q=($('pestSearch')?.value||'').toLowerCase(),cat=$('pestCategory')?.value||'all';$('pestsGrid').innerHTML=pestData.filter(d=>(cat==='all'||d.cat===cat)&&(d.title+' '+d.signs+' '+d.action.join(' ')).toLowerCase().includes(q)).map(d=>guideCard(d,true)).join('')||'<div class="empty">No encontramos problemas con esa búsqueda.</div>'}
 
